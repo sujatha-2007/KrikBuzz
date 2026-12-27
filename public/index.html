@@ -1,0 +1,376 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#071b16">
+  <title>KrikBuzz Live</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+
+<body>
+
+  <header class="topbar">
+    <a class="brand" href="/">
+      <span class="brand-mark">K</span>
+      <span>KrikBuzz <b>LIVE</b></span>
+    </a>
+
+    <div class="connection">
+      <span id="connectionDot" class="dot"></span>
+      <span id="connectionText">Connecting</span>
+    </div>
+
+    <div class="account">
+      <span id="userLabel">Guest</span>
+      <button id="authOpen" class="button button-outline">Sign in</button>
+      <button id="logoutBtn" class="button button-outline hidden">Log out</button>
+    </div>
+  </header>
+
+  <main class="layout">
+
+    <section class="main-column">
+
+      <div class="eyebrow">
+        MATCH CENTRE
+        <span class="live-pill">● LIVE DEMO</span>
+      </div>
+
+      <h1>India <span class="versus">vs</span> Australia</h1>
+      <p class="muted" id="venue">Demo Cricket Ground · 1st innings</p>
+
+      <!-- LIVE SCORE -->
+      <section class="panel live-score">
+        <div class="eyebrow">LIVE SCORE</div>
+
+        <h2 id="score">0/0</h2>
+
+        <p>
+          <span id="overs">0.0 overs</span>
+          · Run rate: <span id="runRate">0.00</span>
+        </p>
+
+        <p>
+          Innings: <span id="innings">1</span>
+        </p>
+
+        <p>
+          Batting: <strong id="battingTeam">INDIA</strong>
+        </p>
+
+        <div class="score-progress">
+          <div id="scoreProgress"></div>
+        </div>
+      </section>
+
+      <!-- MATCH STATISTICS -->
+      <section class="panel">
+        <div class="section-heading">
+          <div>
+            <div class="eyebrow">MATCH INSIGHTS</div>
+            <h2>Match Statistics</h2>
+          </div>
+          <span class="subtle">Live updates</span>
+        </div>
+
+        <div class="stats-grid">
+
+          <div class="stat-box">
+            <span class="muted">Total runs</span>
+            <strong id="statRuns">0</strong>
+          </div>
+
+          <div class="stat-box">
+            <span class="muted">Wickets</span>
+            <strong id="statWickets">0</strong>
+          </div>
+
+          <div class="stat-box">
+            <span class="muted">Overs</span>
+            <strong id="statOvers">0.0</strong>
+          </div>
+
+          <div class="stat-box">
+            <span class="muted">Run rate</span>
+            <strong id="statRunRate">0.00</strong>
+          </div>
+
+        </div>
+
+        <div class="last-balls">
+          <h3>Last 6 Deliveries</h3>
+          <div id="lastSixBalls" class="last-six">
+            <span class="muted">Waiting for deliveries...</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- BATTING SCORECARD -->
+      <section class="panel">
+        <div class="section-heading">
+          <div>
+            <div class="eyebrow">MATCH SCORECARD</div>
+            <h2>Batting</h2>
+          </div>
+          <span class="subtle">Runs & boundaries</span>
+        </div>
+
+        <div class="scorecard-table-wrap">
+          <table class="scorecard-table">
+            <thead>
+              <tr>
+                <th>Batter</th>
+                <th>R</th>
+                <th>B</th>
+                <th>4s</th>
+                <th>6s</th>
+              </tr>
+            </thead>
+
+            <tbody id="battingScorecard">
+              <tr>
+                <td colspan="5">Waiting for scorecard...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- BOWLING SCORECARD -->
+      <section class="panel">
+        <div class="section-heading">
+          <div>
+            <div class="eyebrow">MATCH SCORECARD</div>
+            <h2>Bowling</h2>
+          </div>
+          <span class="subtle">Bowling figures</span>
+        </div>
+
+        <div class="scorecard-table-wrap">
+          <table class="scorecard-table">
+            <thead>
+              <tr>
+                <th>Bowler</th>
+                <th>O</th>
+                <th>R</th>
+                <th>W</th>
+              </tr>
+            </thead>
+
+            <tbody id="bowlingScorecard">
+              <tr>
+                <td colspan="4">Waiting for scorecard...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- LIVE COMMENTARY -->
+      <section class="panel">
+        <div class="section-heading">
+          <div>
+            <div class="eyebrow">LIVE FEED</div>
+            <h2>Ball-by-ball commentary</h2>
+          </div>
+          <span class="subtle" id="feedCount">0 deliveries</span>
+        </div>
+
+        <div id="commentary" class="commentary empty">
+          Waiting for the first delivery…
+        </div>
+      </section>
+
+      <!-- FAN CHAT -->
+      <section class="panel">
+        <div class="section-heading">
+          <div>
+            <div class="eyebrow">FAN ZONE</div>
+            <h2>Fan chat</h2>
+          </div>
+          <span class="subtle">Be respectful</span>
+        </div>
+
+        <div id="chatMessages" class="chat-messages">
+          <p class="muted">No messages yet. Start the conversation!</p>
+        </div>
+
+        <form id="chatForm" class="chat-form">
+          <input
+            id="chatInput"
+            maxlength="300"
+            placeholder="Share your match reaction…"
+            autocomplete="off"
+          >
+          <button class="button" type="submit">Send</button>
+        </form>
+
+        <p class="hint" id="chatHint">Sign in to send a message.</p>
+      </section>
+
+    </section>
+
+    <!-- RIGHT SIDEBAR -->
+    <aside class="side-column">
+
+      <!-- OVER PREDICTOR -->
+      <section class="panel predictor">
+        <div class="eyebrow">PLAY ALONG</div>
+        <h2>Over predictor</h2>
+
+        <p class="muted">
+          Predict the total runs in the upcoming over.
+        </p>
+
+        <div class="prediction-meta">
+          Predicting for <b id="predictionOver">Over 1</b>
+        </div>
+
+        <div class="bucket-grid">
+          <button class="bucket" data-bucket="0-5">
+            <strong>0–5</strong>
+            <small>runs</small>
+          </button>
+
+          <button class="bucket" data-bucket="6-10">
+            <strong>6–10</strong>
+            <small>runs</small>
+          </button>
+
+          <button class="bucket" data-bucket="11+">
+            <strong>11+</strong>
+            <small>runs</small>
+          </button>
+        </div>
+
+        <button id="predictBtn" class="button button-wide" disabled>
+          Sign in to predict
+        </button>
+
+        <p id="predictionStatus" class="hint">
+          Predictions open before the first ball of each over.
+        </p>
+
+        <div class="points-note">
+          <b>Scoring</b>
+          <span>Exact: 10 pts</span>
+          <span>Adjacent: 3 pts</span>
+          <span>Other: 0 pts</span>
+        </div>
+      </section>
+
+      <!-- LEADERBOARD -->
+      <section class="panel">
+        <div class="section-heading">
+          <div>
+            <div class="eyebrow">TOP FANS</div>
+            <h2>Leaderboard</h2>
+          </div>
+          <span class="subtle">This match</span>
+        </div>
+
+        <div id="leaderboard" class="leaderboard">
+          <p class="muted">No points yet.</p>
+        </div>
+      </section>
+
+      <!-- ASK THE MATCH -->
+      <section class="panel ask-panel">
+        <div class="eyebrow">MATCH ASSISTANT</div>
+        <h2>Ask the Match</h2>
+
+        <p class="muted">
+          Ask questions based on recorded demo match data.
+        </p>
+
+        <form id="askForm" class="ask-form">
+          <input
+            id="askInput"
+            placeholder="e.g. What is the current score?"
+            maxlength="200"
+          >
+          <button class="button" type="submit">Ask</button>
+        </form>
+
+        <div id="askAnswer" class="answer hidden"></div>
+
+        <div class="quick-asks">
+          <button data-question="What is the current score?">
+            Current score
+          </button>
+
+          <button data-question="Who is the top scorer?">
+            Top scorer
+          </button>
+
+          <button data-question="How many sixes?">
+            Sixes
+          </button>
+        </div>
+      </section>
+
+    </aside>
+  </main>
+
+  <!-- SIGN IN / SIGN UP MODAL -->
+  <div id="authModal" class="modal hidden">
+    <div class="modal-card">
+
+      <button
+        id="authClose"
+        class="modal-close"
+        aria-label="Close"
+      >×</button>
+
+      <div class="eyebrow">JOIN THE FANS</div>
+      <h2 id="authTitle">Welcome back</h2>
+
+      <div class="auth-tabs">
+        <button id="loginTab" class="active">Sign in</button>
+        <button id="signupTab">Create account</button>
+      </div>
+
+      <form id="authForm">
+
+        <label id="nameLabel" class="hidden">
+          Display name
+          <input id="nameInput" placeholder="Your name">
+        </label>
+
+        <label>
+          Email
+          <input
+            id="emailInput"
+            type="email"
+            required
+            placeholder="you@example.com"
+          >
+        </label>
+
+        <label>
+          Password
+          <input
+            id="passwordInput"
+            type="password"
+            required
+            minlength="8"
+            placeholder="At least 8 characters"
+          >
+        </label>
+
+        <button id="authSubmit" class="button button-wide" type="submit">
+          Sign in
+        </button>
+
+      </form>
+
+      <p id="authMessage" class="hint"></p>
+    </div>
+  </div>
+
+  <script src="/app.js"></script>
+
+</body>
+</html>

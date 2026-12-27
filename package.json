@@ -1,0 +1,14 @@
+{
+  "name": "krikbuzz-live",
+  "version": "1.0.0",
+  "private": true,
+  "description": "KrikBuzz Live - beginner-friendly real-time cricket match centre MVP",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js",
+    "test": "node --test test.js"
+  },
+  "dependencies": {
+    "ws": "^8.18.3"
+  }
+}
